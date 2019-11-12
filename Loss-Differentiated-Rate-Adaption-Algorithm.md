@@ -45,3 +45,4 @@ The sender will immediately pause its transmission until it detects a new beacon
 As usual, the sender will invoke, the binary exponential backoff mechanism, but will not decrease the data rate: a lower data rate does not  alleviate collisions. On the contrary, a lower data rate increases radio coverage and thus may worsen interference and collisions. Therefore, the sender should maintain the current data rate after a collision. This is a critical difference from traditional data rate adaptation algorithms without loss differentiation
 
 ### Algorithm Flow-Chart
+![LDRA FlowChart](https://github.com/Chhatrapal215/LDRA_ERA_Documentation/blob/master/LDRA-FLow.png)
