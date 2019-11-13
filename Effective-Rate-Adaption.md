@@ -25,6 +25,31 @@ Or, the data rate is decreased to lower level and **Threshold_incr** is reset.
 
 ***
 
+### Channel Diagnosis
+
+When a frame loss happens and if the failure data rate is not the new rate just upgraded upon **Thresholdincr** , we need to differentiate the loss causes: either channel degradation or network congestions.
+ERA uses “fragmenting” strategy to achieve such differentiation. In detail, the lost frame is fragmented into two fragments: one short fragment of **Fraglen** bytes and the other fragment of the rest of the lost frame. Then, the short fragment is retransmitted at the failure rate to probe the channel.
+
+#### Network Congestion
+* If the transmission of this short fragment succeeds, the frame loss is justified from collision because this short fragment is at the same rate as the lost frame.
+* If the short fragment still fails at that rate, this fragment is directly retried the lowest rate. 
+* If it still fails, this failure is inferred from collision also, because it should succeed at the lowest rate (the most robust modulation) if the frame loss is caused by channel degradation. 
+* However, if it succeeds at the lowest rate, it is not by itself sufficient to justify the loss from channel degradation, because it is still possible that the last two failures are from collision.
+* If the difference between the received signal strength of the ACK frame to this successful short fragment at the lowest rate and that of prior ACKs is not big enough for a lower data rate, the frame loss is still inferred from network congestion.
+
+#### Channel Degradation
+* If the difference between the received signal strength of the ACK frame to the successful short fragment at the lowest rate and that of previous ACKs is big enough to decease rate to the lower rate, the frame loss is assumed to be caused by channel degradation.
+
+
+***
+
+### Data Rate and Thresholdincr Updates
+* If a frame loss is diagnosed from collision, the rate does not change; but Thresholdincr is reset to its initial value so that higher rate might be explored quickly. 
+* However, if the frame loss is inferred from channel degradation, the rate decreases to the lower level and Thresholdincr is reset.
+
+
+***
+
 ### Retransmission Analysis
 
 #### Smaller Frame Length for retransmission
