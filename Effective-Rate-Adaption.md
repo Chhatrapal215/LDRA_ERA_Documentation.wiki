@@ -18,3 +18,21 @@ This algorithm utilizes a strategy named “fragmenting” to discriminate the l
 rate (e.g. 6 Mbps). If it still fails, Threshold_incr is reset and the data rate keeps no change. The retransmission repeats with fragments at the same date rate till it’s successful or timeout.
 8. If the short fragment succeeds in transmission at the lowest data rate, the received signal strength of its ACK frame is measured and compared with that of last received ACK. If their values are not different enough for two levels of rate, the data rate keeps no change and so does Thresholdincr.
 Or, the data rate is decreased to lower level and Thresholdincr is reset.
+
+### Retransmission Analysis
+
+#### Smaller Frame Length for retransmission
+The core idea in our proposed ERA is to fragment the lost frame: the first fragment is much smaller than the second. A very short frame length increases the likelihood of a successful retransmission and allows the diagnostic of a loss. Benefits of fragmentation:
+1. Better retransmissions: If a loss was due to a collision, a fragmented retransmission is more likely to be successful because a shorter frame results in a shorter period of vulnerability. Therefore, a shorter frame has a lower probability of collision.
+2. Loss diagnosis: If the tiny first fragment is successfully acknowledged, it means the loss happened due to collisions.
+
+#### Rate Selection for Retransmissions:
+The retransmission discussed here refers to the very first
+retransmission immediately after a frame loss. Current schemes select the data rate after a frame loss
+following two strategies. The first strategy consists of maintaining the same rate for the first retransmission
+and then decreasing the data rate in case of failure. In general, rate adaptation schemes without loss
+differentiation adopt this strategy. The other strategy uses the lowest (basic) data rate for retransmissions.
+
+
+
+
